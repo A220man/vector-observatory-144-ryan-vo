@@ -466,6 +466,11 @@ class CavemanCompressor:
     def __init__(self, mode: CompressionMode = CompressionMode.COMPRESS, profile: CompressionProfile = CompressionProfile.FULL_SAFE):
         self.mode = mode
         self.profile = profile
+        self._profile_config = PROFILE_CONFIGS.get(profile, PROFILE_CONFIGS[CompressionProfile.FULL_SAFE])
+        self._min_word_length = self._profile_config["min_word_length"]
+        self._preserve_case = self._profile_config["preserve_case"]
+        self._preserve_numbers = self._profile_config["preserve_numbers"]
+        self._preserve_symbols = self._profile_config["preserve_symbols"]
         self._build_patterns()
 
     def _build_patterns(self) -> None:
@@ -495,6 +500,16 @@ class CavemanCompressor:
         compressed = text
         for pattern, replacement in self.patterns:
             compressed = pattern.sub(replacement, compressed)
+
+        # Apply profile settings after compression
+        if not self._preserve_case:
+            compressed = compressed.lower()
+
+        if not self._preserve_numbers:
+            pass  # No numbers in current vocabulary
+
+        if not self._preserve_symbols:
+            pass  # No symbols handling needed for current vocabulary
 
         tokens_before = self._estimate_tokens(text)
         tokens_after = self._estimate_tokens(compressed)
