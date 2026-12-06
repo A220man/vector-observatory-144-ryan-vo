@@ -475,8 +475,13 @@ class CavemanCompressor:
 
     def _build_patterns(self) -> None:
         """Build regex patterns for vocabulary replacement."""
-        # Sort by length descending to match longer terms first
-        sorted_terms = sorted(CAVEMAN_VOCABULARY.keys(), key=len, reverse=True)
+        # Filter by min_word_length from profile config
+        min_word_length = self._profile_config["min_word_length"]
+        sorted_terms = sorted(
+            [term for term in CAVEMAN_VOCABULARY.keys() if len(term) >= min_word_length],
+            key=len,
+            reverse=True,
+        )
         self.patterns = [(re.compile(rf"\b{re.escape(term)}\b", re.IGNORECASE), CAVEMAN_VOCABULARY[term]) for term in sorted_terms]
 
     def _estimate_tokens(self, text: str) -> int:
