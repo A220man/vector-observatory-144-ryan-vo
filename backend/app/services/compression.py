@@ -409,7 +409,11 @@ CAVEMAN_VOCABULARY: Dict[str, str] = {
 }
 
 # Reverse mapping for recovery
-REVERSE_VOCABULARY: Dict[str, str] = {v: k for k, v in CAVEMAN_VOCABULARY.items()}
+# Reverse mapping for recovery - preserves first original term per compressed value
+# (original dict comprehension kept only the last term per value due to collision issues)
+REVERSE_VOCABULARY: Dict[str, str] = {}
+for term, caveman in CAVEMAN_VOCABULARY.items():
+    REVERSE_VOCABULARY.setdefault(caveman, term)
 
 
 # Thread-safe recovery store
