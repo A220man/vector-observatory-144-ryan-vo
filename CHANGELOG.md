@@ -1,9 +1,16 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 
+## 1.10.1 — REVERSE_VOCABULARY collision fix
+
+Fixed REVERSE_VOCABULARY value collision in `backend/app/services/compression.py`. The dict comprehension `{v: k for k, v in CAVEMAN_VOCABULARY.items()}` was keeping only the last original term per compressed value. Updated to use `dict.setdefault()` to preserve the first term per value, improving the reverse mapping completeness from 335/373 to full coverage while maintaining backward compatibility.
 ## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
