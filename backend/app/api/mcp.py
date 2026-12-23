@@ -8,15 +8,15 @@ from fastapi import APIRouter, Body, Depends, HTTPException, status
 from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 
-from backend.app.core.database import get_db
+from app.core.database import get_db
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func
 from datetime import datetime
 
-from backend.app.services.compression import get_compressor, get_recovery_store, CompressionMode, CompressionProfile
-from backend.app.models import SessionRecord, CompressionRecord
+from app.services.compression import get_compressor, get_recovery_store, CompressionMode, CompressionProfile
+from app.models import SessionRecord, CompressionRecord
 
-from backend.app.services.mcp_proxy import get_mcp_proxy
+from app.services.mcp_proxy import get_mcp_proxy
 
 router = APIRouter(tags=["mcp-proxy"])
 
@@ -135,7 +135,7 @@ async def mcp_compress(
     session.increment_compressions()
     
     # Store compression record in database
-    from backend.app.models import CompressionRecord
+    from app.models import CompressionRecord
     import hashlib
     record = CompressionRecord(
         session_id=session_id,
@@ -178,14 +178,14 @@ async def mcp_recover(
             detail=f"MCP session not found: {session_id}",
         )
     
-    from backend.app.services.compression import get_recovery_store
+    from app.services.compression import get_recovery_store
     
     store = get_recovery_store()
     recovered = store.get(request.recovery_ref)
     
     if recovered is None:
         # Try database lookup
-        from backend.app.models import CompressionRecord
+        from app.models import CompressionRecord
         result = await db.execute(
             select(CompressionRecord).where(CompressionRecord.recovery_ref == request.recovery_ref)
         )
@@ -212,7 +212,7 @@ async def register_mcp_tool(
 ):
     """Register an MCP tool in the proxy registry."""
     proxy = get_mcp_proxy()
-    from backend.app.services.mcp_proxy import MCPTool
+    from app.services.mcp_proxy import MCPTool
     tool = MCPTool(name=request.name, description=request.description, input_schema=request.input_schema)
     proxy.register_tool(tool)
     return {"status": "registered", "tool_name": request.name}

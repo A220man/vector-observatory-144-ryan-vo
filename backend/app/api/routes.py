@@ -6,8 +6,8 @@ from sqlalchemy import select, func
 from datetime import datetime
 import uuid
 
-from backend.app.services.compression import get_compressor, CompressionResult, CompressionProfile, CompressionMode
-from backend.app.models import AgentFramework
+from app.services.compression import get_compressor, CompressionResult, CompressionProfile, CompressionMode
+from app.models import AgentFramework
 
 router = APIRouter()
 
