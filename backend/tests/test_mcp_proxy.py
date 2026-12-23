@@ -10,14 +10,14 @@ class TestMCPProxyInitialization:
 
     def test_proxy_initialization(self):
         """Test that MCP proxy can be initialized."""
-        from backend.app.services.mcp_proxy import MCPProxy
+        from app.services.mcp_proxy import MCPProxy
         proxy = MCPProxy()
         assert proxy is not None
         assert proxy._running is False
 
     def test_proxy_with_host_port(self):
         """Test MCP proxy with custom host and port."""
-        from backend.app.services.mcp_proxy import MCPProxy
+        from app.services.mcp_proxy import MCPProxy
         proxy = MCPProxy(host="0.0.0.0", port=8787)
         assert proxy.host == "0.0.0.0"
         assert proxy.port == 8787
@@ -28,7 +28,7 @@ class TestMCPTool:
 
     def test_tool_creation(self):
         """Test creating an MCP tool."""
-        from backend.app.services.mcp_proxy import MCPTool
+        from app.services.mcp_proxy import MCPTool
         tool = MCPTool(
             name="test-tool",
             description="A test tool",
@@ -40,7 +40,7 @@ class TestMCPTool:
 
     def test_tool_dict_serialization(self):
         """Test tool dictionary serialization."""
-        from backend.app.services.mcp_proxy import MCPTool
+        from app.services.mcp_proxy import MCPTool
         tool = MCPTool(
             name="test-tool",
             description="A test tool",
@@ -57,7 +57,7 @@ class TestMCPProxySession:
 
     def test_session_creation(self):
         """Test creating an MCP proxy session."""
-        from backend.app.services.mcp_proxy import MCPProxy
+        from app.services.mcp_proxy import MCPProxy
         proxy = MCPProxy()
         session = proxy.create_session(
             agent_framework="claude-code",
@@ -73,7 +73,7 @@ class TestMCPProxySession:
 
     def test_session_mode_update(self):
         """Test updating session mode."""
-        from backend.app.services.mcp_proxy import MCPProxy
+        from app.services.mcp_proxy import MCPProxy
         proxy = MCPProxy()
         session = proxy.create_session(
             agent_framework="claude-code",
@@ -90,7 +90,7 @@ class TestMCPProxySession:
 
     def test_session_counter_increment(self):
         """Test session request and compression counters."""
-        from backend.app.services.mcp_proxy import MCPProxy
+        from app.services.mcp_proxy import MCPProxy
         proxy = MCPProxy()
         session = proxy.create_session(
             agent_framework="claude-code",
@@ -115,7 +115,7 @@ class TestMCPProxy:
 
     def test_register_tool(self):
         """Test registering a tool."""
-        from backend.app.services.mcp_proxy import MCPProxy, MCPTool
+        from app.services.mcp_proxy import MCPProxy, MCPTool
         proxy = MCPProxy()
         tool = MCPTool(
             name="calculator",
@@ -127,7 +127,7 @@ class TestMCPProxy:
 
     def test_unregister_tool(self):
         """Test unregistering a tool."""
-        from backend.app.services.mcp_proxy import MCPProxy, MCPTool
+        from app.services.mcp_proxy import MCPProxy, MCPTool
         proxy = MCPProxy()
         tool = MCPTool(
             name="calculator",
@@ -142,7 +142,7 @@ class TestMCPProxy:
 
     def test_list_tools(self):
         """Test listing registered tools."""
-        from backend.app.services.mcp_proxy import MCPProxy, MCPTool
+        from app.services.mcp_proxy import MCPProxy, MCPTool
         proxy = MCPProxy()
         tool1 = MCPTool(name="tool1", description="first", input_schema={})
         tool2 = MCPTool(name="tool2", description="second", input_schema={})
@@ -155,7 +155,7 @@ class TestMCPProxy:
 
     def test_create_and_get_session(self):
         """Test creating and retrieving a session."""
-        from backend.app.services.mcp_proxy import MCPProxy
+        from app.services.mcp_proxy import MCPProxy
         proxy = MCPProxy()
         session = proxy.create_session(
             agent_framework="claude-code",
@@ -173,7 +173,7 @@ class TestMCPMessage:
 
     def test_message_creation(self):
         """Test creating an MCP message."""
-        from backend.app.services.mcp_proxy import MCPMessage
+        from app.services.mcp_proxy import MCPMessage
         msg = MCPMessage(
             method="tools/list",
             id="1",
@@ -185,7 +185,7 @@ class TestMCPMessage:
 
     def test_message_to_dict(self):
         """Test message to_dict serialization."""
-        from backend.app.services.mcp_proxy import MCPMessage
+        from app.services.mcp_proxy import MCPMessage
         msg = MCPMessage(
             method="tools/list",
             id="1",
@@ -199,7 +199,7 @@ class TestMCPMessage:
 
     def test_message_from_dict(self):
         """Test message from_dict deserialization."""
-        from backend.app.services.mcp_proxy import MCPMessage
+        from app.services.mcp_proxy import MCPMessage
         data = {
             "jsonrpc": "2.0",
             "id": "1",
@@ -216,7 +216,7 @@ class TestMCPMessageHandling:
 
     def test_handle_tools_list(self):
         """Test handling tools/list method."""
-        from backend.app.services.mcp_proxy import MCPProxy, MCPTool, MCPMessage
+        from app.services.mcp_proxy import MCPProxy, MCPTool, MCPMessage
         proxy = MCPProxy()
         proxy.register_tool(MCPTool(name="test", description="test", input_schema={}))
         
@@ -233,7 +233,7 @@ class TestMCPMessageHandling:
 
     def test_handle_unknown_method(self):
         """Test handling unknown method returns error."""
-        from backend.app.services.mcp_proxy import MCPProxy, MCPMessage
+        from app.services.mcp_proxy import MCPProxy, MCPMessage
         proxy = MCPProxy()
         
         message = MCPMessage(method="unknown/method", id="1")
@@ -251,7 +251,7 @@ class TestMCPSessionStatistics:
 
     def test_session_stats_accumulation(self):
         """Test that session statistics accumulate correctly."""
-        from backend.app.services.mcp_proxy import MCPProxy
+        from app.services.mcp_proxy import MCPProxy
         proxy = MCPProxy()
         session = proxy.create_session(agent_framework="claude-code")
         
