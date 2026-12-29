@@ -257,3 +257,20 @@ class TestCompressionMetrics:
         # Should achieve some compression
         assert result.tokens_saved > 0
         assert result.compression_ratio < 1.0
+
+    def test_repr(self):
+        """Test CompressionResult has useful __repr__."""
+        compressor = get_compressor(CompressionMode.COMPRESS, CompressionProfile.FULL_SAFE)
+        text = "This function implements a complex algorithm"
+        result = compressor.compress(text, "session", "request")
+        
+        # __repr__ should be a string
+        repr_str = repr(result)
+        assert isinstance(repr_str, str)
+        # __repr__ should contain key information
+        assert "tokens_before" in repr_str
+        assert "tokens_after" in repr_str
+        assert "tokens_saved" in repr_str
+        assert "ratio" in repr_str
+        # Should be parseable
+        assert len(repr_str) > 0

@@ -463,6 +463,16 @@ class CompressionResult:
     compression_ratio: float
     recovery_ref: str
 
+    def __repr__(self) -> str:
+        """Human-readable summary of compression result."""
+        return (
+            f"CompressionResult(tokens_before={self.tokens_before}, "
+            f"tokens_after={self.tokens_after}, "
+            f"tokens_saved={self.tokens_saved}, "
+            f"ratio={self.compression_ratio:.2f}, "
+            f"ref={self.recovery_ref[:16]}...)"
+        )
+
 
 class CavemanCompressor:
     """Deterministic caveman-style token compressor."""
